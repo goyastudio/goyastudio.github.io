@@ -82,6 +82,11 @@ _styles: >
     border-radius: 3px;
     margin-bottom: 0.4rem;
   }
+  .journal-covers img.jc-logo {
+    background: #0b2a5b;
+    padding: 22px;
+    box-sizing: border-box;
+  }
   .journal-covers .jc-name {
     font-weight: 600;
     color: var(--global-text-color);
@@ -139,7 +144,7 @@ _styles: >
 
 <div class="journal-covers" aria-label="Journals and conferences where my papers have appeared">
   <a href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener" title="AAAI Conference on Artificial Intelligence">
-    <img src="{{ '/assets/img/journal_covers/aaai.png' | relative_url }}" alt="AAAI Conference on Artificial Intelligence logo">
+    <img class="jc-logo" src="{{ '/assets/img/journal_covers/aaai.webp' | relative_url }}" alt="AAAI Conference on Artificial Intelligence logo">
     <span class="jc-name">AAAI</span>
     <span class="jc-count"><strong>{{ aaai_count }}</strong> paper{% if aaai_count != 1 %}s{% endif %}</span>
   </a>
