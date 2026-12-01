@@ -3,18 +3,18 @@
 # today's date (viewer's clock) passes end_date.
 
 enabled: true
-start_date: 2026-09-10
-end_date: 2026-10-10
+start_date: 2026-12-01
+end_date: 2026-12-31
 
 badge: New paper
-title: "Zero-Shot Rib Design"
+title: "Form Embodies Mechanics"
 message: >
-  "Merging Training-Free Generative Prior with Topology Optimization"
-  has been accepted for publication in <em>Advanced Engineering
-  Informatics</em> (IF 11.5 · JCR Q1).
+  "Inference-Time Physics Guidance for Specification-First 3D Structural
+  Geometry Generation" has been accepted to <em>AAAI 2027</em>
+  (13.2% acceptance rate · A* Conference).
 link: "/publications/"
 link_text: "See publications"
 
 # Bump storage_key when you want previously-dismissed viewers to see the
 # popup again (e.g. new announcement content reuses this file).
-storage_key: "announce-2026-zerorib"
+storage_key: "announce-2027-aaai-formmechanics"

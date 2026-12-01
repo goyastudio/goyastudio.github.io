@@ -1,6 +1,11 @@
 # Publications list for latest updates
 # Sync this with _bibliography/papers.bib when adding new publications
 
+- title: "Form Embodies Mechanics: Inference-Time Physics Guidance for Specification-First 3D Structural Geometry Generation"
+  year: 2027
+  date: 2026-12-01
+  url: "/publications/"
+
 - title: "Zero-Shot Rib Design: Merging Training-Free Generative Prior with Topology Optimization"
   year: 2026
   date: 2026-09-10
