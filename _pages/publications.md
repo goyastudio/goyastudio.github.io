@@ -160,6 +160,11 @@ _styles: >
 </div>
 
 <div class="pub-section">
+<h2>Top-tier AI Conference</h2>
+{% bibliography --query @*[pubtype=toptier_conf]* %}
+</div>
+
+<div class="pub-section">
 <h2>International Journal</h2>
 {% bibliography --query @*[pubtype=intl_journal]* %}
 </div>
