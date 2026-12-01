@@ -160,7 +160,7 @@ _styles: >
 </div>
 
 <div class="pub-section">
-<h2>Top-tier AI Conference</h2>
+<h2><a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" style="color: inherit">Top-tier AI Conference</a></h2>
 {% bibliography --query @*[pubtype=toptier_conf]* %}
 </div>
 
