@@ -135,8 +135,14 @@ _styles: >
 {% assign jmd_count = 1 %}
 {% assign eaai_count = 2 %}
 {% assign advei_count = 1 %}
+{% assign aaai_count = 1 %}
 
-<div class="journal-covers" aria-label="Journals where my papers have appeared">
+<div class="journal-covers" aria-label="Journals and conferences where my papers have appeared">
+  <a href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener" title="AAAI Conference on Artificial Intelligence">
+    <img src="{{ '/assets/img/journal_covers/aaai.png' | relative_url }}" alt="AAAI Conference on Artificial Intelligence logo">
+    <span class="jc-name">AAAI</span>
+    <span class="jc-count"><strong>{{ aaai_count }}</strong> paper{% if aaai_count != 1 %}s{% endif %}</span>
+  </a>
   <a href="https://asmedigitalcollection.asme.org/mechanicaldesign" target="_blank" rel="noopener" title="Journal of Mechanical Design">
     <img src="{{ '/assets/img/journal_covers/jmd.png' | relative_url }}" alt="Journal of Mechanical Design cover">
     <span class="jc-name">JMD</span>
