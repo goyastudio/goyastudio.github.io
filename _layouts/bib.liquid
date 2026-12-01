@@ -169,7 +169,7 @@
     {% if entry.type == 'article' %}
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% endcapture %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
+      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
     {% else %}
