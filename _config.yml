@@ -369,6 +369,7 @@ filtered_bibtex_keywords:
     selected,
     slides,
     supp,
+    update_date,
     video,
     website,
     pubtype,

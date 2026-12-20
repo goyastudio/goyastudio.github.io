@@ -15,8 +15,8 @@
     {% endif %}
   {% endfor %}
 
-  {% comment %} Add publications from _data/publications.yml {% endcomment %}
-  {% for pub in site.data.publications %}
+  {% comment %} Add papers with update_date in papers.bib (see _plugins/bib-updates.rb) {% endcomment %}
+  {% for pub in site.data.bib_updates %}
     {% capture update_item %}{{ pub.date | date: "%Y%m%d" }}|publication|{{ pub.title }}|{{ pub.url }}{% endcapture %}
     {% assign all_updates = all_updates | push: update_item %}
   {% endfor %}
