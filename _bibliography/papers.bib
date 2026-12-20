@@ -128,6 +128,17 @@
 }
 
 
+@article{kwon2026slim,
+  title={Spatially-Localized Implicit Manifold for Manufacturable Shape Optimization},
+  author={Kwon*, Yongmin and Kang, Namwoo},
+  journal={Advanced Engineering Informatics},
+  journal_info={IF 11.5 · JCR Q1},
+  year={2026},
+  abstract={Design for manufacturability requires manufacturing constraints early in design, but most generative design methods control a shape through a single global latent vector, which couples all regions. This study presents a spatially-localized implicit manifold for manufacturable shape optimization. Latent vectors on a spatial grid are interpolated so that each region of the decoded signed distance field has its own design variables; the grid adds design freedom to a pretrained decoder without retraining, and the optimization changes the regions that require it. Manufacturing rules, which are detected by non-differentiable geometric checks, are converted into interchangeable, differentiable penalty modules that act on the field directly or, through the implicit function theorem, on the extracted mesh, so that manufacturability and structural performance are optimized together by gradient descent. The shape model is learned from jet-engine brackets generated without regard to manufacturing, few of which are machinable as they are. Explicit manufacturing guidance nevertheless steers this prior toward designs that are manufacturable by three-axis machining and keep their assembly interfaces, a form of semantic extrapolation beyond the training data; on 150 brackets, the latent grid raised the fraction of such designs from 50.0% to 62.7%. Because the modules are independent of the shape prior, replacing them extends the framework to additive manufacturing, where the latent grid likewise increased the fraction of feasible designs with a largely reduced geometric support measure. Finite element analysis and a tool-path simulation verified the designs, and a slicer confirmed the reduction of the support volume.},
+  selected={true},
+  pubtype={intl_journal},
+}
+
 @article{kwon2026zerorib,
   title={Zero-Shot Rib Design: Merging Training-Free Generative Prior with Topology Optimization},
   author={Kwon*, Yongmin and Kang, Namwoo},
@@ -220,12 +231,6 @@
 @misc{kwon2026hullform,
   title={Constraint-Satisfying Generative Hull-Form Design: Local Editing and Active Learning for Low Viscous Resistance},
   author={Kwon*, Yongmin and Kim, Y.-C. and Oh, S.-H. and Kim, K.-S. and Hwang, S.-H. and Kang, Namwoo},
-  pubtype={under_review},
-}
-
-@misc{kwon2026slim_journal,
-  title={SLIM: Spatially-Localized Implicit Manifold for Manufacturable Shape Optimization},
-  author={Kwon*, Yongmin and Kang, Namwoo},
   pubtype={under_review},
 }
 

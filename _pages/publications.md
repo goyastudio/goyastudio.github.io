@@ -139,7 +139,7 @@ _styles: >
 
 {% assign jmd_count = 1 %}
 {% assign eaai_count = 2 %}
-{% assign advei_count = 1 %}
+{% assign advei_count = 2 %}
 {% assign aaai_count = 1 %}
 
 <div class="journal-covers" aria-label="Journals and conferences where my papers have appeared">
