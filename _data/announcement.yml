@@ -4,17 +4,21 @@
 
 enabled: true
 start_date: 2026-12-01
-end_date: 2026-12-31
+end_date: 2027-01-19
 
-badge: New paper
-title: "Form Embodies Mechanics"
+badge: New papers
+title: "Two papers accepted"
 message: >
-  "Inference-Time Physics Guidance for Specification-First 3D Structural
-  Geometry Generation" has been accepted to <em>AAAI 2027</em>
-  (13.2% acceptance rate · A* Conference).
+  <p style="margin-bottom: 0.6rem;"><strong>Form Embodies Mechanics</strong>:
+  Inference-Time Physics Guidance for Specification-First 3D Structural
+  Geometry Generation, accepted to <em>AAAI 2027</em>
+  (13.2% acceptance rate · A* Conference).</p>
+  <p style="margin-bottom: 0;"><strong>Spatially-Localized Implicit Manifold
+  for Manufacturable Shape Optimization</strong>, accepted for publication in
+  <em>Advanced Engineering Informatics</em> (IF 11.5 · JCR Q1).</p>
 link: "/publications/"
 link_text: "See publications"
 
 # Bump storage_key when you want previously-dismissed viewers to see the
 # popup again (e.g. new announcement content reuses this file).
-storage_key: "announce-2027-aaai-formmechanics"
+storage_key: "announce-2026-12-aaai-slim"
