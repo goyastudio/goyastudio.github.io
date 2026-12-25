@@ -167,10 +167,6 @@ _styles: >
           </li>
         {% endfor %}
       </ul>
-      <div class="jcr-note">
-        Each paper shows the best JCR edition from the one current at its first (online) publication to the latest, in its best-ranked JIF
-        category.
-      </div>
     </div>
 
     {% if site.data.core_summary.size > 0 %}
@@ -190,9 +186,6 @@ _styles: >
             </li>
           {% endfor %}
         </ul>
-        <div class="jcr-note">
-          Conferences are ranked by the <a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE</a> conference ranking.
-        </div>
       </div>
     {% endif %}
 
