@@ -167,7 +167,7 @@
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
-      {% assign jcr = entry.journal | jcr: entry.year %}
+      {% assign jcr = entry.journal | jcr: entry.year, entry.online_date %}
       {% if jcr %}
         {% capture jcr_stars %}{% for i in (1..jcr.stars) %}★{% endfor %}{% endcapture %}
         {% capture entrytype %}<em>{{ entry.journal }}</em> <span class="journal-info" title="JCR {{ jcr.edition }} · {{ jcr.category }} · rank {{ jcr.rank }}">(IF {{ jcr.jif }} · JCR top {{ jcr.top }}% · {{ jcr.quartile }})</span>{% if jcr.stars > 0 %} <span class="jcr-stars" title="JCR {{ jcr.edition }} top {{ jcr.top }}%">{{ jcr_stars }}</span>{% endif %}{% endcapture %}
@@ -187,7 +187,7 @@
       {% assign entrymonth = '' %}
     {% endif %}
     {% if entry.year and entry.pubtype != 'under_review' %}
-      {% capture entryyear %}{{ " " }}{{ entry.year }}{% endcapture %}
+      {% capture entryyear %}{{ " " }}{{ entry.year }}{% if entry.online_date %} (online {{ entry.online_date | date: '%b %-d, %Y' }}){% endif %}{% endcapture %}
     {% else %}
       {% assign entryyear = '' %}
     {% endif %}

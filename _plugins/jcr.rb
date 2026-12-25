@@ -1,9 +1,11 @@
 # JCR ranking for journal papers, read from _data/jcr.yml (built by
 # scripts/build_jcr_data.py).
 #
-# A paper uses the JCR edition that was out when it was published (JCR year
-# minus one, since JCR Y is released in Y+1). Newer papers fall back to the
-# latest edition and older papers to the earliest one.
+# JCR year Y is released around June of Y+1. A paper can be counted with any
+# edition from the one current when it was first published (online date if
+# given, otherwise the issue year) up to the latest, and the best of those is
+# shown: lowest JCR top %, then highest IF. Papers older than the earliest
+# edition in the data use what is available.
 #
 # Stars follow the best-category JIF percentile:
 #   ★★★★ top 5%, ★★★ top 5-10%, ★★ top 10-25%, ★ top 25-50%.
@@ -18,7 +20,17 @@ module Jekyll
       0
     end
 
-    def self.lookup(site, journal, year)
+    # The JCR edition in use on a date: JCR Y comes out around June of Y+1.
+    def self.current_edition(online_date, year)
+      if online_date.to_s =~ /\A(\d{4})-(\d{1,2})/
+        y = Regexp.last_match(1).to_i
+        Regexp.last_match(2).to_i >= 7 ? y - 1 : y - 2
+      else
+        year.to_i - 1
+      end
+    end
+
+    def self.lookup(site, journal, year, online_date = nil)
       data = site.data['jcr']
       return nil unless data && journal
 
@@ -26,24 +38,22 @@ module Jekyll
       return nil unless editions
 
       available = editions.keys.map(&:to_i).sort
-      # JCR year Y is released in year Y+1, so a paper published in year P
-      # uses the edition that was out at the time: JCR P-1.
-      wanted = year.to_i - 1
-      edition = if available.include?(wanted)
-                  wanted
-                elsif wanted > available.last
-                  available.last
-                else
-                  available.first
-                end
+      start = [current_edition(online_date, year), available.last].min
+      candidates = available.select { |y| y >= start }
+      candidates = available if candidates.empty?
+
+      edition = candidates.min_by do |y|
+        info = editions[y] || editions[y.to_s]
+        [info['top'].to_f, -info['jif'].to_f]
+      end
       info = editions[edition] || editions[edition.to_s]
       info.merge('edition' => edition, 'stars' => stars_for(info['top'].to_f))
     end
 
-    # {{ entry.journal | jcr: entry.year }}
+    # {{ entry.journal | jcr: entry.year, entry.online_date }}
     module Filter
-      def jcr(journal, year)
-        JcrRanking.lookup(@context.registers[:site], journal, year)
+      def jcr(journal, year, online_date = nil)
+        JcrRanking.lookup(@context.registers[:site], journal, year, online_date)
       end
     end
 
@@ -71,7 +81,7 @@ module Jekyll
           end
           next unless entry[:pubtype].to_s == 'intl_journal'
 
-          info = JcrRanking.lookup(site, entry[:journal].to_s, entry[:year].to_s)
+          info = JcrRanking.lookup(site, entry[:journal].to_s, entry[:year].to_s, entry[:online_date].to_s)
           counts[info['stars']] += 1 if info
         end
         site.data['core_summary'] = core.sort.map { |rank, row| row.merge('rank' => rank) }

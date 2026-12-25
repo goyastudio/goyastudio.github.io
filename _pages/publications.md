@@ -168,8 +168,8 @@ _styles: >
         {% endfor %}
       </ul>
       <div class="jcr-note">
-        Each paper uses the JCR edition that was current when its issue was published (the latest edition for newer papers), with the best-ranked
-        JIF category.
+        Each paper shows the best JCR edition from the one current at its first (online) publication to the latest, in its best-ranked JIF
+        category.
       </div>
     </div>
 

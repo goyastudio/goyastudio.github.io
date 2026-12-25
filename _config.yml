@@ -376,6 +376,7 @@ filtered_bibtex_keywords:
     journal_info,
     core_rank,
     core_acronym,
+    online_date,
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
