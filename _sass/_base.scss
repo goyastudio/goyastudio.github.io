@@ -1455,3 +1455,22 @@ ninja-keys::part(ninja-input-wrapper) {
     margin-top: 0.8rem;
   }
 }
+
+// CV page PDF download button (_layouts/cv.liquid)
+.cv-download {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 4px;
+  color: var(--global-theme-color) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: var(--global-theme-color);
+    color: var(--global-bg-color) !important;
+  }
+}
