@@ -43,6 +43,13 @@
         - Project Managing
         - AI Research
 
+- title: Teaching
+  type: time_table
+  contents:
+    - title: Teaching Assistant, MO833 AI-based Mobility Design
+      institution: KAIST, Daejeon, Republic of Korea
+      year: 2024 Fall
+
 - title: Datasets
   type: time_table
   contents:
