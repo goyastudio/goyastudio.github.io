@@ -167,9 +167,15 @@
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
     {% if entry.type == 'article' %}
-      {% capture entrytype %}<em>{{ entry.journal }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% endcapture %}
+      {% assign jcr = entry.journal | jcr: entry.year %}
+      {% if jcr %}
+        {% capture jcr_stars %}{% for i in (1..jcr.stars) %}★{% endfor %}{% endcapture %}
+        {% capture entrytype %}<em>{{ entry.journal }}</em> <span class="journal-info" title="JCR {{ jcr.edition }} · {{ jcr.category }} · rank {{ jcr.rank }}">(IF {{ jcr.jif }} · JCR top {{ jcr.top }}% · {{ jcr.quartile }})</span>{% if jcr.stars > 0 %} <span class="jcr-stars" title="JCR {{ jcr.edition }} top {{ jcr.top }}%">{{ jcr_stars }}</span>{% endif %}{% endcapture %}
+      {% else %}
+        {% capture entrytype %}<em>{{ entry.journal }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% endcapture %}
+      {% endif %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% endcapture %}
+      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% if entry.core_rank %} <a class="core-rank" href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" title="CORE conference ranking">CORE {{ entry.core_rank }}</a>{% endif %}{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
     {% else %}

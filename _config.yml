@@ -373,6 +373,8 @@ filtered_bibtex_keywords:
     video,
     website,
     pubtype,
+    journal_info,
+    core_rank,
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)

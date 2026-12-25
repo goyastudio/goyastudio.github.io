@@ -1399,3 +1399,61 @@ ninja-keys::part(ninja-input-wrapper) {
   background-color: var(--global-theme-color);
   color: var(--global-text-color);
 }
+
+// JCR stars and CORE rank badges on publication entries (see _plugins/jcr.rb)
+.jcr-stars {
+  color: #e0a100;
+  letter-spacing: 0.05em;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.core-rank {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 3px;
+  color: var(--global-theme-color) !important;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.jcr-summary {
+  margin: 0 0 1.8rem 0;
+  font-size: 0.9rem;
+
+  .jcr-summary-title {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0.4rem;
+  }
+
+  li {
+    margin: 0.15rem 0;
+  }
+
+  .jcr-cell {
+    display: inline-block;
+    min-width: 5.2em;
+  }
+
+  .jcr-label {
+    display: inline-block;
+    min-width: 7em;
+    color: var(--global-text-color-light);
+  }
+
+  .jcr-note {
+    font-size: 0.75rem;
+    color: var(--global-text-color-light);
+    margin-bottom: 1rem;
+  }
+}

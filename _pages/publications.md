@@ -165,6 +165,35 @@ _styles: >
   </a>
 </div>
 
+<div class="jcr-summary">
+  <div class="jcr-summary-title">JCR ranking summary</div>
+  <ul>
+    {% for row in site.data.jcr_summary %}
+      <li>
+        <span class="jcr-cell"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span></span> <span class="jcr-label">{{ row.label }}</span>
+        <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  <div class="jcr-note">
+    Journal papers use the JCR edition that was current when they were published (the latest edition for newer papers), with the best-ranked
+    JIF category.
+  </div>
+  {% if site.data.core_summary.size > 0 %}
+    <div class="jcr-summary-title">
+      <a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE</a> conference ranking
+    </div>
+    <ul>
+      {% for row in site.data.core_summary %}
+        <li>
+          <span class="jcr-cell"><span class="core-rank">{{ row.rank }}</span></span> <span class="jcr-label">Conference</span>
+          <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+
 <div class="pub-section">
 <h2>In Preparation</h2>
 {% bibliography --group_by none --query @*[pubtype=under_review]* %}
