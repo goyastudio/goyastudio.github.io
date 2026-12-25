@@ -158,7 +158,7 @@ _styles: >
 <div class="rank-panels">
   <div class="rank-summaries">
     <div class="jcr-summary">
-      <div class="jcr-summary-title"><a href="#international-journal">JCR ranking summary</a></div>
+      <div class="jcr-summary-title"><a href="https://jcr.clarivate.com/" target="_blank" rel="noopener">JCR ranking summary</a></div>
       <ul>
         {% for row in site.data.jcr_summary %}
           <li>
@@ -175,7 +175,7 @@ _styles: >
 
     {% if site.data.core_summary.size > 0 %}
       <div class="jcr-summary">
-        <div class="jcr-summary-title"><a href="#top-tier-ai-conference">CORE conference ranking</a></div>
+        <div class="jcr-summary-title"><a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE conference ranking</a></div>
         <ul>
           {% for row in site.data.core_summary %}
             <li>
@@ -228,12 +228,12 @@ _styles: >
 </div>
 
 <div class="pub-section">
-<h2 id="top-tier-ai-conference">Top-tier AI Conference</h2>
+<h2><a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" style="color: inherit">Top-tier AI Conference</a></h2>
 {% bibliography --query @*[pubtype=toptier_conf]* %}
 </div>
 
 <div class="pub-section">
-<h2 id="international-journal">International Journal</h2>
+<h2>International Journal</h2>
 {% bibliography --query @*[pubtype=intl_journal]* %}
 </div>
 
