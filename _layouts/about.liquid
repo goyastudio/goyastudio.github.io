@@ -35,6 +35,16 @@ layout: default
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
+        {% if page.profile.cv_pdf %}
+          <a
+            class="cv-download profile-cv"
+            href="{{ page.profile.cv_pdf | prepend: 'assets/pdf/' | relative_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+            ><i class="fa-solid fa-file-arrow-down"></i> Download CV (PDF)</a
+          >
+        {% endif %}
       </div>
     {% endif %}
 

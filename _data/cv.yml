@@ -8,6 +8,14 @@
     - name: Languages
       value: Korean, English
 
+- title: Research Area
+  type: list
+  contents:
+    - Engineering Foundation Model
+    - Agentic AI
+    - Engineering Optimization (Multidisciplinary)
+    - Design for Manufacturing
+
 - title: Education
   type: time_table
   contents:
