@@ -229,6 +229,9 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - scripts/
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
