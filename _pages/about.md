@@ -26,3 +26,11 @@ I apply this idea across image, geometry, and language models, from guiding topo
 I am also a co-founder of and AI researcher at [Narnia Labs](https://www.narnia.ai/?r=0), where I work with global manufacturers on real-world design problems. That experience is why I focus on general formulations that transfer across industries, rather than solutions confined to a single domain or the lab. I completed a minor in Entrepreneurship at KAIST's [K-School](https://kschool.kaist.ac.kr/Eng/Index) and plan to stay actively involved in the startup ecosystem.
 
 I received my M.S. from [KAIST](https://www.kaist.ac.kr/en/) and my B.S. in [Mechanical Engineering](https://mech.inha.ac.kr/mech/index.do) from Inha University, Korea.
+
+<div class="research-area">
+  <span class="research-area-title">Research Area</span>
+  <span class="area-tag">Engineering Foundation Model</span>
+  <span class="area-tag">Agentic AI</span>
+  <span class="area-tag">Engineering Optimization (Multidisciplinary)</span>
+  <span class="area-tag">Design for Manufacturing</span>
+</div>

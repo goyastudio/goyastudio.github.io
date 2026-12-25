@@ -1481,3 +1481,30 @@ ninja-keys::part(ninja-input-wrapper) {
   margin-top: 0.8rem;
   text-align: center;
 }
+
+// Research Area tags on the About page, kept on a single line
+.research-area {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1.2rem 0 2rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+
+  .research-area-title {
+    font-weight: 700;
+    margin-right: 0.2rem;
+  }
+
+  .area-tag {
+    flex: 0 0 auto;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+    color: var(--global-theme-color);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+}
