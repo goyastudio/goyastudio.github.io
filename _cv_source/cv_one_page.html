@@ -8,8 +8,8 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 9.3pt; line-height: 1.19; color: #000; }
   a { color: #0645ad; text-decoration: underline; }
-  h1 { font-size: 19pt; margin: 0 0 4px; font-weight: 700; }
-  .head { display: flex; justify-content: space-between; }
+  h1 { font-size: 24pt; margin: 0; font-weight: 700; }
+  .head { display: flex; justify-content: space-between; align-items: center; }
   .head table td { padding: 0 8px 0 0; vertical-align: top; }
   h2 { font-size: 10pt; font-weight: 700; font-variant: small-caps; letter-spacing: 0.01em; margin: 6px 0 3px; padding-bottom: 1px; border-bottom: 1px solid #000; }
   .ent { display: flex; margin: 2px 0 3px; }
@@ -24,20 +24,14 @@
   .jcr { color: #d00000; }
   .sub { font-weight: 700; margin: 3px 0 1px; }
   .fn { margin: 1px 0 0 20px; }
-  .updated { color: #555; font-style: italic; }
+  .updated { position: fixed; right: 0; bottom: 0; font-size: 7.5pt; color: #777; font-style: italic; }
   .areas { padding-left: 4px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
 </style>
 </head>
 <body>
-<h1>Yongmin Kwon</h1>
 <div class="head">
-  <div>
-    Cho Chun Shik Graduate School of Mobility<br>
-    Korea Advanced Institute of Science and Technology<br>
-    193 Munji-ro, Yuseong-gu, Daejeon 34051, Korea<br>
-    <span class="updated">Last updated: December 25, 2026</span>
-  </div>
+  <h1>Yongmin Kwon</h1>
   <table>
     <tr><td>Email:</td><td>kymin1002@kaist.ac.kr</td></tr>
     <tr><td>Homepage:</td><td><a href="https://goyastudio.github.io">https://goyastudio.github.io</a></td></tr>
@@ -45,6 +39,8 @@
     <tr><td>LinkedIn:</td><td><a href="https://www.linkedin.com/in/yongmin-kwon-4b5919219/">linkedin.com/in/yongmin-kwon-4b5919219</a></td></tr>
   </table>
 </div>
+
+<div class="updated">Last updated: December 25, 2026</div>
 
 <h2>Research Area</h2>
 <div class="areas">Engineering Foundation Model &nbsp;·&nbsp; Agentic AI &nbsp;·&nbsp; Engineering Optimization (Multidisciplinary) &nbsp;·&nbsp; Design for Manufacturing</div>

@@ -42,6 +42,7 @@ layout: default
             target="_blank"
             rel="noopener noreferrer"
             download
+            onclick="if (window.gtag) gtag('event', 'cv_download', { button_location: 'about' });"
             ><i class="fa-solid fa-file-arrow-down"></i> Download CV (PDF)</a
           >
         {% endif %}
