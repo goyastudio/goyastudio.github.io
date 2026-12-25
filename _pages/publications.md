@@ -46,16 +46,29 @@ _styles: >
     padding-bottom: 0.4rem;
     margin-bottom: 1rem;
   }
+  .rank-panels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 2rem;
+    margin: 0.8rem 0 1.8rem 0;
+    padding: 1rem 0.6rem;
+    border-top: 1px solid var(--global-divider-color);
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .rank-summaries {
+    flex: 1 1 280px;
+  }
+  .rank-summaries .jcr-summary {
+    margin: 0;
+  }
   .journal-covers {
+    flex: 0 1 auto;
     display: flex;
     flex-wrap: wrap;
     gap: 1.2rem;
     justify-content: center;
     align-items: flex-end;
-    margin: 0.8rem 0 1.8rem 0;
-    padding: 1rem 0.6rem;
-    border-top: 1px solid var(--global-divider-color);
-    border-bottom: 1px solid var(--global-divider-color);
   }
   .journal-covers a {
     text-align: center;
@@ -142,56 +155,71 @@ _styles: >
 {% assign advei_count = 2 %}
 {% assign aaai_count = 1 %}
 
-<div class="journal-covers" aria-label="Journals and conferences where my papers have appeared">
-  <a href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener" title="AAAI Conference on Artificial Intelligence">
-    <img class="jc-logo" src="{{ '/assets/img/journal_covers/aaai.webp' | relative_url }}" alt="AAAI Conference on Artificial Intelligence logo">
-    <span class="jc-name">AAAI</span>
-    <span class="jc-count"><strong>{{ aaai_count }}</strong> paper{% if aaai_count != 1 %}s{% endif %}</span>
-  </a>
-  <a href="https://asmedigitalcollection.asme.org/mechanicaldesign" target="_blank" rel="noopener" title="Journal of Mechanical Design">
-    <img src="{{ '/assets/img/journal_covers/jmd.png' | relative_url }}" alt="Journal of Mechanical Design cover">
-    <span class="jc-name">JMD</span>
-    <span class="jc-count"><strong>{{ jmd_count }}</strong> paper{% if jmd_count != 1 %}s{% endif %}</span>
-  </a>
-  <a href="https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence" target="_blank" rel="noopener" title="Engineering Applications of Artificial Intelligence">
-    <img src="{{ '/assets/img/journal_covers/eaai.jpg' | relative_url }}" alt="Engineering Applications of Artificial Intelligence cover">
-    <span class="jc-name">EAAI</span>
-    <span class="jc-count"><strong>{{ eaai_count }}</strong> paper{% if eaai_count != 1 %}s{% endif %}</span>
-  </a>
-  <a href="https://www.sciencedirect.com/journal/advanced-engineering-informatics" target="_blank" rel="noopener" title="Advanced Engineering Informatics">
-    <img src="{{ '/assets/img/journal_covers/advei.jpg' | relative_url }}" alt="Advanced Engineering Informatics cover">
-    <span class="jc-name">AdvEI</span>
-    <span class="jc-count"><strong>{{ advei_count }}</strong> paper{% if advei_count != 1 %}s{% endif %}</span>
-  </a>
-</div>
-
-<div class="jcr-summary">
-  <div class="jcr-summary-title">JCR ranking summary</div>
-  <ul>
-    {% for row in site.data.jcr_summary %}
-      <li>
-        <span class="jcr-cell"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span></span> <span class="jcr-label">{{ row.label }}</span>
-        <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
-      </li>
-    {% endfor %}
-  </ul>
-  <div class="jcr-note">
-    Journal papers use the JCR edition that was current when they were published (the latest edition for newer papers), with the best-ranked
-    JIF category.
-  </div>
-  {% if site.data.core_summary.size > 0 %}
-    <div class="jcr-summary-title">
-      <a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE</a> conference ranking
+<div class="rank-panels">
+  <div class="rank-summaries">
+    <div class="jcr-summary">
+      <div class="jcr-summary-title"><a href="#international-journal">JCR ranking summary</a></div>
+      <ul>
+        {% for row in site.data.jcr_summary %}
+          <li>
+            <span class="jcr-cell"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span></span> <span class="jcr-label">{{ row.label }}</span>
+            <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="jcr-note">
+        Each paper uses the JCR edition that was current when its issue was published (the latest edition for newer papers), with the best-ranked
+        JIF category.
+      </div>
     </div>
-    <ul>
-      {% for row in site.data.core_summary %}
-        <li>
-          <span class="jcr-cell"><span class="core-rank">{{ row.rank }}</span></span> <span class="jcr-label">Conference</span>
-          <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  {% endif %}
+
+    {% if site.data.core_summary.size > 0 %}
+      <div class="jcr-summary">
+        <div class="jcr-summary-title"><a href="#top-tier-ai-conference">CORE conference ranking</a></div>
+        <ul>
+          {% for row in site.data.core_summary %}
+            <li>
+              <span class="jcr-cell"><a class="core-rank" href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" title="CORE conference ranking">{{ row.rank }}</a></span>
+              <span class="jcr-label">
+                {%- for acronym in row.acronyms -%}
+                  <a href="https://portal.core.edu.au/conf-ranks/?search={{ acronym }}&by=acronym&source=all" target="_blank" rel="noopener">{{ acronym }}</a>
+                  {%- unless forloop.last %}, {% endunless -%}
+                {%- endfor -%}
+              </span>
+              <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="jcr-note">
+          Conferences are ranked by the <a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE</a> conference ranking.
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+
+  <div class="journal-covers" aria-label="Journals and conferences where my papers have appeared">
+    <a href="https://aaai.org/conference/aaai/" target="_blank" rel="noopener" title="AAAI Conference on Artificial Intelligence">
+      <img class="jc-logo" src="{{ '/assets/img/journal_covers/aaai.webp' | relative_url }}" alt="AAAI Conference on Artificial Intelligence logo">
+      <span class="jc-name">AAAI</span>
+      <span class="jc-count"><strong>{{ aaai_count }}</strong> paper{% if aaai_count != 1 %}s{% endif %}</span>
+    </a>
+    <a href="https://asmedigitalcollection.asme.org/mechanicaldesign" target="_blank" rel="noopener" title="Journal of Mechanical Design">
+      <img src="{{ '/assets/img/journal_covers/jmd.png' | relative_url }}" alt="Journal of Mechanical Design cover">
+      <span class="jc-name">JMD</span>
+      <span class="jc-count"><strong>{{ jmd_count }}</strong> paper{% if jmd_count != 1 %}s{% endif %}</span>
+    </a>
+    <a href="https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence" target="_blank" rel="noopener" title="Engineering Applications of Artificial Intelligence">
+      <img src="{{ '/assets/img/journal_covers/eaai.jpg' | relative_url }}" alt="Engineering Applications of Artificial Intelligence cover">
+      <span class="jc-name">EAAI</span>
+      <span class="jc-count"><strong>{{ eaai_count }}</strong> paper{% if eaai_count != 1 %}s{% endif %}</span>
+    </a>
+    <a href="https://www.sciencedirect.com/journal/advanced-engineering-informatics" target="_blank" rel="noopener" title="Advanced Engineering Informatics">
+      <img src="{{ '/assets/img/journal_covers/advei.jpg' | relative_url }}" alt="Advanced Engineering Informatics cover">
+      <span class="jc-name">AdvEI</span>
+      <span class="jc-count"><strong>{{ advei_count }}</strong> paper{% if advei_count != 1 %}s{% endif %}</span>
+    </a>
+  </div>
 </div>
 
 <div class="pub-section">
@@ -200,12 +228,12 @@ _styles: >
 </div>
 
 <div class="pub-section">
-<h2><a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" style="color: inherit">Top-tier AI Conference</a></h2>
+<h2 id="top-tier-ai-conference">Top-tier AI Conference</h2>
 {% bibliography --query @*[pubtype=toptier_conf]* %}
 </div>
 
 <div class="pub-section">
-<h2>International Journal</h2>
+<h2 id="international-journal">International Journal</h2>
 {% bibliography --query @*[pubtype=intl_journal]* %}
 </div>
 

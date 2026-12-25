@@ -59,17 +59,22 @@ module Jekyll
         return unless File.exist?(path) && site.data['jcr']
 
         counts = Hash.new(0)
-        core = Hash.new(0)
+        core = Hash.new { |h, k| h[k] = { 'count' => 0, 'acronyms' => [] } }
         BibTeX.open(path, filter: nil).data.each do |entry|
           next unless entry.respond_to?(:fields)
 
-          core[entry[:core_rank].to_s] += 1 if entry.field?(:core_rank)
+          if entry.field?(:core_rank)
+            row = core[entry[:core_rank].to_s]
+            row['count'] += 1
+            acronym = entry[:core_acronym].to_s
+            row['acronyms'] |= [acronym] unless acronym.empty?
+          end
           next unless entry[:pubtype].to_s == 'intl_journal'
 
           info = JcrRanking.lookup(site, entry[:journal].to_s, entry[:year].to_s)
           counts[info['stars']] += 1 if info
         end
-        site.data['core_summary'] = core.sort.map { |rank, count| { 'rank' => rank, 'count' => count } }
+        site.data['core_summary'] = core.sort.map { |rank, row| row.merge('rank' => rank) }
 
         site.data['jcr_summary'] = [
           { 'stars' => 4, 'label' => 'Top 5%' },

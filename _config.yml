@@ -375,6 +375,7 @@ filtered_bibtex_keywords:
     pubtype,
     journal_info,
     core_rank,
+    core_acronym,
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)

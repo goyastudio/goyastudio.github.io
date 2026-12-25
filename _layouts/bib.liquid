@@ -175,7 +175,7 @@
         {% capture entrytype %}<em>{{ entry.journal }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% endcapture %}
       {% endif %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% if entry.core_rank %} <a class="core-rank" href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" title="CORE conference ranking">CORE {{ entry.core_rank }}</a>{% endif %}{% endcapture %}
+      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% if entry.journal_info %} <span class="journal-info">({{ entry.journal_info }})</span>{% endif %}{% if entry.core_rank %} <a class="core-rank" href="https://portal.core.edu.au/conf-ranks/{% if entry.core_acronym %}?search={{ entry.core_acronym }}&by=acronym&source=all{% endif %}" target="_blank" rel="noopener" title="CORE conference ranking">CORE {{ entry.core_rank }}</a>{% endif %}{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
     {% else %}
