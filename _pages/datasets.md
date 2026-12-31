@@ -113,6 +113,7 @@ _styles: >
   </div>
   <div class="dataset-links">
     <a href="https://www.narnia.ai/dataset" target="_blank" rel="noopener">dataset</a>
+    <a href="https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB" target="_blank" rel="noopener">HuggingFace</a>
     <a href="https://arxiv.org/abs/2406.09047" target="_blank" rel="noopener">arXiv</a>
   </div>
 </div>
