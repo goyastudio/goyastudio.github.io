@@ -75,8 +75,10 @@
       description:
         - Synthetic 3D jet engine bracket geometries with paired structural analysis results
       linkitems:
-        - link: https://www.narnia.ai/dataset
+        - link: https://dataset.narnia.ai/deepjeb.html
           linkname: dataset
+        - link: https://huggingface.co/datasets/KAIST-SmartDesignLab/DeepJEB
+          linkname: HuggingFace
         - link: https://arxiv.org/abs/2406.09047
           linkname: arXiv
 
