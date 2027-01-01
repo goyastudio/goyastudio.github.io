@@ -62,42 +62,65 @@ _styles: >
   .rank-summaries .jcr-summary {
     margin: 0;
   }
-  .jcr-summary-row {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
+  .rank-bars {
+    width: 100%;
   }
-  .jcr-donut {
-    flex-shrink: 0;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    position: relative;
+  .rank-bars .rank-bar-section {
+    margin-bottom: 0.6rem;
   }
-  .jcr-donut::after {
-    content: '';
-    position: absolute;
-    top: 30px; left: 30px;
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    background: var(--global-bg-color);
+  .rank-bars .rank-bar-section:last-child {
+    margin-bottom: 0;
   }
-  .jcr-donut-label {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
+  .rank-bar-title {
     font-weight: 700;
-    color: var(--global-text-color);
-    z-index: 1;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
   }
-  .jcr-donut-label small {
-    font-size: 0.6rem;
-    font-weight: 400;
-    color: var(--global-text-color-light);
+  .rank-bar-title a {
+    color: var(--global-text-color) !important;
+    text-decoration: none !important;
+  }
+  .rank-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+    cursor: default;
+  }
+  .rank-bar-row:hover .rank-bar-fill {
+    filter: brightness(1.15);
+  }
+  .rank-bar-row:hover .rank-bar-count {
+    transform: scale(1.15);
+  }
+  .rank-bar-label {
+    flex: 0 0 125px;
+    font-size: 0.9rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .rank-bar-label .jcr-stars {
+    margin-right: 0.3rem;
+  }
+  .rank-bar-track {
+    flex: 1;
+    height: 20px;
+    background: var(--global-divider-color);
+    border-radius: 4px;
+    overflow: hidden;
+    min-width: 40px;
+  }
+  .rank-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease, filter 0.15s ease;
+  }
+  .rank-bar-count {
+    flex: 0 0 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--global-theme-color);
+    transition: transform 0.15s ease;
   }
   .journal-covers {
     flex: 0 1 auto;
@@ -195,57 +218,42 @@ _styles: >
 
 <div class="rank-panels">
   <div class="rank-summaries">
-    <div class="jcr-summary">
-      {% assign total_jcr = 0 %}
-        {% for row in site.data.jcr_summary %}{% assign total_jcr = total_jcr | plus: row.count %}{% endfor %}
-        {% assign total_core = 0 %}
-        {% for row in site.data.core_summary %}{% assign total_core = total_core | plus: row.count %}{% endfor %}
-        {% assign total_all = total_jcr | plus: total_core %}
-        {% assign s4 = site.data.jcr_summary[0].count %}
-        {% assign s3 = site.data.jcr_summary[1].count %}
-        {% assign s2 = site.data.jcr_summary[2].count %}
-        {% assign s1 = site.data.jcr_summary[3].count %}
-        {% if total_all > 0 %}
-          {% assign p_core = total_core | times: 100 | divided_by: total_all %}
-          {% assign p4 = s4 | times: 100 | divided_by: total_all | plus: p_core %}
-          {% assign p34 = s3 | times: 100 | divided_by: total_all | plus: p4 %}
-          {% assign p234 = s2 | times: 100 | divided_by: total_all | plus: p34 %}
-        {% else %}
-          {% assign p_core = 0 %}{% assign p4 = 0 %}{% assign p34 = 0 %}{% assign p234 = 0 %}
-        {% endif %}
-      <div class="jcr-summary-row">
-        <div class="jcr-donut" style="background: conic-gradient(#c62828 0% {{ p_core }}%, #e0a100 {{ p_core }}% {{ p4 }}%, #f0c040 {{ p4 }}% {{ p34 }}%, #ccc {{ p34 }}% {{ p234 }}%, #999 {{ p234 }}% 100%);">
-          <span class="jcr-donut-label">{{ total_all }}<small>papers</small></span>
-        </div>
-        <div>
-          <div class="jcr-summary-title"><a href="https://jcr.clarivate.com/" target="_blank" rel="noopener">JCR ranking</a></div>
-          <ul>
-            {% for row in site.data.jcr_summary %}
-              <li>
-                <span class="jcr-cell"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span></span> <span class="jcr-label">{{ row.label }}</span>
-                <strong>{{ row.count }}</strong>
-              </li>
-            {% endfor %}
-          </ul>
-          {% if site.data.core_summary.size > 0 %}
-            <div class="jcr-summary-title" style="margin-top: 0.5rem;"><a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE ranking</a></div>
-            <ul>
-              {% for row in site.data.core_summary %}
-                <li>
-                  <span class="jcr-cell"><a class="core-rank" href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" title="CORE conference ranking">{{ row.rank }}</a></span>
-                  <span class="jcr-label">
-                    {%- for acronym in row.acronyms -%}
-                      <a href="https://portal.core.edu.au/conf-ranks/?search={{ acronym }}&by=acronym&source=all" target="_blank" rel="noopener">{{ acronym }}</a>
-                      {%- unless forloop.last %}, {% endunless -%}
-                    {%- endfor -%}
-                  </span>
-                  <strong>{{ row.count }}</strong>
-                </li>
-              {% endfor %}
-            </ul>
-          {% endif %}
-        </div>
+    {% assign max_count = 0 %}
+    {% for row in site.data.jcr_summary %}{% if row.count > max_count %}{% assign max_count = row.count %}{% endif %}{% endfor %}
+    {% for row in site.data.core_summary %}{% if row.count > max_count %}{% assign max_count = row.count %}{% endif %}{% endfor %}
+    {% if max_count == 0 %}{% assign max_count = 1 %}{% endif %}
+    <div class="rank-bars">
+      <div class="rank-bar-section">
+        <div class="rank-bar-title"><a href="https://jcr.clarivate.com/" target="_blank" rel="noopener">JCR Ranking</a></div>
+        {% assign bar_colors = "#b8860b,#daa520,#a0a0a0,#787878" | split: "," %}
+        {% for row in site.data.jcr_summary %}
+          {% assign pct = row.count | times: 100 | divided_by: max_count %}
+          {% if pct == 0 and row.count > 0 %}{% assign pct = 8 %}{% endif %}
+          <div class="rank-bar-row" title="{{ row.label }}: {{ row.count }} paper{% if row.count != 1 %}s{% endif %}">
+            <span class="rank-bar-label"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span>{{ row.label }}</span>
+            <div class="rank-bar-track">
+              <div class="rank-bar-fill" style="width: {{ pct }}%; background: {{ bar_colors[forloop.index0] }};"></div>
+            </div>
+            <span class="rank-bar-count">{{ row.count }}</span>
+          </div>
+        {% endfor %}
       </div>
+      {% if site.data.core_summary.size > 0 %}
+        <div class="rank-bar-section">
+          <div class="rank-bar-title"><a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE Ranking</a></div>
+          {% for row in site.data.core_summary %}
+            {% assign pct = row.count | times: 100 | divided_by: max_count %}
+            {% if pct == 0 and row.count > 0 %}{% assign pct = 8 %}{% endif %}
+            <div class="rank-bar-row" title="CORE {{ row.rank }}: {{ row.count }} paper{% if row.count != 1 %}s{% endif %}">
+              <span class="rank-bar-label"><a class="core-rank" href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">{{ row.rank }}</a> {%- for acronym in row.acronyms -%}{{ acronym }}{%- unless forloop.last %}, {% endunless -%}{%- endfor -%}</span>
+              <div class="rank-bar-track">
+                <div class="rank-bar-fill" style="width: {{ pct }}%; background: #c62828;"></div>
+              </div>
+              <span class="rank-bar-count">{{ row.count }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
 
   </div>
