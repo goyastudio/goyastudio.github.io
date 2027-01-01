@@ -63,7 +63,7 @@ def main():
     html, n = re.subn(r"Last updated: [^<]*", f"Last updated: {stamp}", html)
     if n != 1:
         sys.exit("Could not find the 'Last updated' line in the CV source.")
-    SOURCE.write_text(html, encoding="utf-8", newline="\n")
+    SOURCE.write_bytes(html.encode("utf-8"))
 
     with tempfile.TemporaryDirectory() as tmp:
         pdf = Path(tmp) / "cv.pdf"
