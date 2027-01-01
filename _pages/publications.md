@@ -154,6 +154,7 @@ _styles: >
 {% assign eaai_count = 2 %}
 {% assign advei_count = 2 %}
 {% assign aaai_count = 1 %}
+{% assign jcde_count = 1 %}
 
 <div class="rank-panels">
   <div class="rank-summaries">
@@ -211,6 +212,11 @@ _styles: >
       <img src="{{ '/assets/img/journal_covers/advei.jpg' | relative_url }}" alt="Advanced Engineering Informatics cover">
       <span class="jc-name">AdvEI</span>
       <span class="jc-count"><strong>{{ advei_count }}</strong> paper{% if advei_count != 1 %}s{% endif %}</span>
+    </a>
+    <a href="https://academic.oup.com/jcde" target="_blank" rel="noopener" title="Journal of Computational Design and Engineering">
+      <img src="{{ '/assets/img/journal_covers/jcde.jpg' | relative_url }}" alt="Journal of Computational Design and Engineering cover">
+      <span class="jc-name">JCDE</span>
+      <span class="jc-count"><strong>{{ jcde_count }}</strong> paper{% if jcde_count != 1 %}s{% endif %}</span>
     </a>
   </div>
 </div>
