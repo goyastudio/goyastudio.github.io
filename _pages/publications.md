@@ -57,10 +57,41 @@ _styles: >
     border-bottom: 1px solid var(--global-divider-color);
   }
   .rank-summaries {
-    flex: 1 1 280px;
+    flex: 1 1 320px;
   }
   .rank-summaries .jcr-summary {
     margin: 0;
+  }
+  .jcr-summary-row {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  .jcr-donut {
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    position: relative;
+  }
+  .jcr-donut::after {
+    content: '';
+    position: absolute;
+    top: 18px; left: 18px;
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--global-bg-color);
+  }
+  .jcr-donut-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--global-text-color);
+    z-index: 1;
   }
   .journal-covers {
     flex: 0 1 auto;
@@ -160,14 +191,32 @@ _styles: >
   <div class="rank-summaries">
     <div class="jcr-summary">
       <div class="jcr-summary-title"><a href="https://jcr.clarivate.com/" target="_blank" rel="noopener">JCR ranking summary</a></div>
-      <ul>
-        {% for row in site.data.jcr_summary %}
-          <li>
-            <span class="jcr-cell"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span></span> <span class="jcr-label">{{ row.label }}</span>
-            <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
-          </li>
-        {% endfor %}
-      </ul>
+      <div class="jcr-summary-row">
+        {% assign total_jcr = 0 %}
+        {% for row in site.data.jcr_summary %}{% assign total_jcr = total_jcr | plus: row.count %}{% endfor %}
+        {% assign s4 = site.data.jcr_summary[0].count %}
+        {% assign s3 = site.data.jcr_summary[1].count %}
+        {% assign s2 = site.data.jcr_summary[2].count %}
+        {% assign s1 = site.data.jcr_summary[3].count %}
+        {% if total_jcr > 0 %}
+          {% assign p4 = s4 | times: 100 | divided_by: total_jcr %}
+          {% assign p34 = s3 | times: 100 | divided_by: total_jcr | plus: p4 %}
+          {% assign p234 = s2 | times: 100 | divided_by: total_jcr | plus: p34 %}
+        {% else %}
+          {% assign p4 = 0 %}{% assign p34 = 0 %}{% assign p234 = 0 %}
+        {% endif %}
+        <div class="jcr-donut" style="background: conic-gradient(#e0a100 0% {{ p4 }}%, #f0c040 {{ p4 }}% {{ p34 }}%, #ccc {{ p34 }}% {{ p234 }}%, #999 {{ p234 }}% 100%);">
+          <span class="jcr-donut-label">{{ total_jcr }}</span>
+        </div>
+        <ul>
+          {% for row in site.data.jcr_summary %}
+            <li>
+              <span class="jcr-cell"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span></span> <span class="jcr-label">{{ row.label }}</span>
+              <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
 
     {% if site.data.core_summary.size > 0 %}
