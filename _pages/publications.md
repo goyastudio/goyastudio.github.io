@@ -69,16 +69,16 @@ _styles: >
   }
   .jcr-donut {
     flex-shrink: 0;
-    width: 90px;
-    height: 90px;
+    width: 140px;
+    height: 140px;
     border-radius: 50%;
     position: relative;
   }
   .jcr-donut::after {
     content: '';
     position: absolute;
-    top: 18px; left: 18px;
-    width: 54px; height: 54px;
+    top: 30px; left: 30px;
+    width: 80px; height: 80px;
     border-radius: 50%;
     background: var(--global-bg-color);
   }
@@ -86,12 +86,18 @@ _styles: >
     position: absolute;
     inset: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 0.75rem;
+    font-size: 1.4rem;
     font-weight: 700;
     color: var(--global-text-color);
     z-index: 1;
+  }
+  .jcr-donut-label small {
+    font-size: 0.6rem;
+    font-weight: 400;
+    color: var(--global-text-color-light);
   }
   .journal-covers {
     flex: 0 1 auto;
@@ -190,54 +196,57 @@ _styles: >
 <div class="rank-panels">
   <div class="rank-summaries">
     <div class="jcr-summary">
-      <div class="jcr-summary-title"><a href="https://jcr.clarivate.com/" target="_blank" rel="noopener">JCR ranking summary</a></div>
-      <div class="jcr-summary-row">
-        {% assign total_jcr = 0 %}
+      {% assign total_jcr = 0 %}
         {% for row in site.data.jcr_summary %}{% assign total_jcr = total_jcr | plus: row.count %}{% endfor %}
+        {% assign total_core = 0 %}
+        {% for row in site.data.core_summary %}{% assign total_core = total_core | plus: row.count %}{% endfor %}
+        {% assign total_all = total_jcr | plus: total_core %}
         {% assign s4 = site.data.jcr_summary[0].count %}
         {% assign s3 = site.data.jcr_summary[1].count %}
         {% assign s2 = site.data.jcr_summary[2].count %}
         {% assign s1 = site.data.jcr_summary[3].count %}
-        {% if total_jcr > 0 %}
-          {% assign p4 = s4 | times: 100 | divided_by: total_jcr %}
-          {% assign p34 = s3 | times: 100 | divided_by: total_jcr | plus: p4 %}
-          {% assign p234 = s2 | times: 100 | divided_by: total_jcr | plus: p34 %}
+        {% if total_all > 0 %}
+          {% assign p_core = total_core | times: 100 | divided_by: total_all %}
+          {% assign p4 = s4 | times: 100 | divided_by: total_all | plus: p_core %}
+          {% assign p34 = s3 | times: 100 | divided_by: total_all | plus: p4 %}
+          {% assign p234 = s2 | times: 100 | divided_by: total_all | plus: p34 %}
         {% else %}
-          {% assign p4 = 0 %}{% assign p34 = 0 %}{% assign p234 = 0 %}
+          {% assign p_core = 0 %}{% assign p4 = 0 %}{% assign p34 = 0 %}{% assign p234 = 0 %}
         {% endif %}
-        <div class="jcr-donut" style="background: conic-gradient(#e0a100 0% {{ p4 }}%, #f0c040 {{ p4 }}% {{ p34 }}%, #ccc {{ p34 }}% {{ p234 }}%, #999 {{ p234 }}% 100%);">
-          <span class="jcr-donut-label">{{ total_jcr }}</span>
+      <div class="jcr-summary-row">
+        <div class="jcr-donut" style="background: conic-gradient(#c62828 0% {{ p_core }}%, #e0a100 {{ p_core }}% {{ p4 }}%, #f0c040 {{ p4 }}% {{ p34 }}%, #ccc {{ p34 }}% {{ p234 }}%, #999 {{ p234 }}% 100%);">
+          <span class="jcr-donut-label">{{ total_all }}<small>papers</small></span>
         </div>
-        <ul>
-          {% for row in site.data.jcr_summary %}
-            <li>
-              <span class="jcr-cell"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span></span> <span class="jcr-label">{{ row.label }}</span>
-              <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
-            </li>
-          {% endfor %}
-        </ul>
+        <div>
+          <div class="jcr-summary-title"><a href="https://jcr.clarivate.com/" target="_blank" rel="noopener">JCR ranking</a></div>
+          <ul>
+            {% for row in site.data.jcr_summary %}
+              <li>
+                <span class="jcr-cell"><span class="jcr-stars">{% for i in (1..row.stars) %}★{% endfor %}</span></span> <span class="jcr-label">{{ row.label }}</span>
+                <strong>{{ row.count }}</strong>
+              </li>
+            {% endfor %}
+          </ul>
+          {% if site.data.core_summary.size > 0 %}
+            <div class="jcr-summary-title" style="margin-top: 0.5rem;"><a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE ranking</a></div>
+            <ul>
+              {% for row in site.data.core_summary %}
+                <li>
+                  <span class="jcr-cell"><a class="core-rank" href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" title="CORE conference ranking">{{ row.rank }}</a></span>
+                  <span class="jcr-label">
+                    {%- for acronym in row.acronyms -%}
+                      <a href="https://portal.core.edu.au/conf-ranks/?search={{ acronym }}&by=acronym&source=all" target="_blank" rel="noopener">{{ acronym }}</a>
+                      {%- unless forloop.last %}, {% endunless -%}
+                    {%- endfor -%}
+                  </span>
+                  <strong>{{ row.count }}</strong>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
       </div>
     </div>
-
-    {% if site.data.core_summary.size > 0 %}
-      <div class="jcr-summary">
-        <div class="jcr-summary-title"><a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">CORE conference ranking</a></div>
-        <ul>
-          {% for row in site.data.core_summary %}
-            <li>
-              <span class="jcr-cell"><a class="core-rank" href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener" title="CORE conference ranking">{{ row.rank }}</a></span>
-              <span class="jcr-label">
-                {%- for acronym in row.acronyms -%}
-                  <a href="https://portal.core.edu.au/conf-ranks/?search={{ acronym }}&by=acronym&source=all" target="_blank" rel="noopener">{{ acronym }}</a>
-                  {%- unless forloop.last %}, {% endunless -%}
-                {%- endfor -%}
-              </span>
-              <strong>{{ row.count }}</strong> paper{% if row.count != 1 %}s{% endif %}
-            </li>
-          {% endfor %}
-        </ul>
-      </div>
-    {% endif %}
 
   </div>
 
