@@ -64,10 +64,10 @@ _styles: >
   }
   .journal-covers {
     flex: 0 1 auto;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.2rem;
-    justify-content: center;
+    justify-items: center;
     align-items: flex-end;
   }
   .journal-covers a {

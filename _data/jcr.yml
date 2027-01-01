@@ -31,6 +31,14 @@ journals:
       quartile: Q1
       rank: 6/179
       category: Engineering, Multidisciplinary
+  Journal of Computational Design and Engineering:
+    2025:
+      jif: 6.8
+      percentile: 94.1
+      top: 5.9
+      quartile: Q1
+      rank: 11/178
+      category: Engineering, Multidisciplinary
   Journal of Mechanical Design:
     2024:
       jif: 3.0
